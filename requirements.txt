@@ -7,3 +7,4 @@ pydantic-settings==2.1.0
 sentence-transformers==2.2.2
 numpy==1.26.3
 python-dotenv==1.0.0
+fiass-cpu==1.7.4

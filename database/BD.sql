@@ -18,10 +18,11 @@ CREATE TABLE libros (
 -- Tabla de autores (unicidad insensible a mayúsculas)
 CREATE TABLE autores (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(300) NOT NULL
+    nombre VARCHAR(300) NOT NULL,
+    nombre_lower VARCHAR(300) GENERATED ALWAYS AS (LOWER(nombre)) VIRTUAL
 );
 
-CREATE UNIQUE INDEX idx_autores_nombre_uniq ON autores ((LOWER(nombre)));
+CREATE UNIQUE INDEX idx_autores_nombre_uniq ON autores (nombre_lower);
 
 -- Relación muchos a muchos corregida
 CREATE TABLE libro_autor (
@@ -37,7 +38,7 @@ CREATE TABLE ejemplares (
     id_libro INT NOT NULL,
     num_copia INT NOT NULL,
     estado ENUM('Disponible','Prestado','Extraviado','En reparación','Reservado') DEFAULT 'Disponible',
-    fecha_devolucion DATE NULL,s
+    fecha_devolucion DATE NULL,
     signatura VARCHAR(100) NOT NULL,
     edificio VARCHAR(50) DEFAULT 'CIA 01',
     seccion VARCHAR(100) DEFAULT 'General',
