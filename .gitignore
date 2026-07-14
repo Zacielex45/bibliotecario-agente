@@ -1,0 +1,92 @@
+# ============================================
+# PYTHON GENERAL
+# ============================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+*.tar.gz
+
+# ============================================
+# ENTORNOS VIRTUALES
+# ============================================
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ============================================
+# BASES DE DATOS LOCALES (si tuvieras)
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# ARCHIVOS DE CONFIGURACIÓN SENSIBLE
+# ============================================
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.crt
+
+# ============================================
+# ÍNDICES DE FAISS (se regeneran fácilmente)
+# ============================================
+*.bin
+*.meta
+faiss_index*
+!faiss_index/   # Si quieres mantener la carpeta vacía
+
+# ============================================
+# LOGS Y TEMPORALES
+# ============================================
+*.log
+*.tmp
+*.temp
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ============================================
+# IDES / EDITORES
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================
+# ARCHIVOS DE PROYECTO LOCAL
+# ============================================
+*.local
+*.orig
+*.rej
+
+# ============================================
+# OTROS ARCHIVOS GENERADOS POR HERRAMIENTAS
+# ============================================
+*.pyproj
+*.sln
+*.suo
+*.user
+*.pid
+ejemplo/
+*.exe

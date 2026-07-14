@@ -1,0 +1,128 @@
+
+-- ============================================================
+-- 1. Insertar libros (sin autor)
+-- ============================================================
+-- INSERT INTO libros (codigo_interno, clasificacion, titulo, contenido, anio, total_ejemplares) VALUES
+-- ('INFO 001-006', '001.42', 'COMO ELABORAR Y ASESORAR UNA INVESTIGACION DE TESIS', 'PROBLEMAS COMUNES...', 2011, 6),
+-- ('INFO 007-012', '001.42', 'GUIA PARA ELABORAR UNA TESIS', 'ORIENTACION PARA ELABORAR...', 2009, 6),
+-- ('INFO 013-031', '001.642', 'FUNDAMENTOS DE PROGRAMACION ALGORITMOS, ESTRUCTURA DE DATOS Y OBJETOS', 'ALGORITMOS Y HERRAMIENTAS...', 2008, 19),
+-- ('INFO 032-043', '004.16', 'FUNDAMENTOS DE TECNOLOGIA DE LA INFORMACION: HARDWARE Y SOFTWARE PARA PC', 'INTRODUCCION...', 2009, 12),
+-- ('INFO 044-050', '004.404', 'ADMINISTRACION DE SISTEMA OPERATIVO UN ENFOQUE PRACTICO', 'INTRODUCCION...', 2011, 7),
+-- ('INFO 051-056', '004.4', 'PROGRAMACION ORIENTADA A OBJETOS CON JAVA USANDO BLUEJ QUINTA EDICION', 'FUNDAMENTOS DE LA ORIENTACION...', 2013, 6),
+-- ('INFO 057-066', '004.4', 'FUNDAMENTOS DE SISTEMAS DE BASES DE DATOS', 'INTRODUCCION Y MODELO CONCEPTUAL...', 2007, 10),
+-- ('INFO 067-072', '004.6', 'CCNA ICND2 GUIA OFICIAL PARA EL EXAMEN DE CERTIFICACION', 'INTRODUCCION DE LAS LANS...', 2008, 6),
+-- ('INFO 073-078', '004.6', 'CCENT/CCNA ICND1 GUIA PARA EL EXAMEN DE CERTIFICACION', 'FUNDAMENTOS DE LAS REDES...', 2008, 6),
+-- ('INFO 079-085', '004.6', 'ASPECTOS BASICOS DE NETWORKING GUIA DE ESTUDIO DE CCNA EXPLORATION', 'INTRODUCCION, VIVIENDO EN UN MUNDO DE REDES...', 2008, 7),
+-- ('INFO 086-091', '004.6', 'CONCEPTOS Y PROTOCOLOS DE ENRUTAMIENTO GUIA DE ESTUDIO DE CCNA EXPLORATION', 'INTRODUCCION AL ENRUTAMIENTO...', 2008, 6),
+-- ('INFO 092-098', '004.6', 'CONCEPTOS Y PROTOCOLOS DE ENRUTAMIENTO GUIA DE PRACTICAS DE CCNA EXPLORATION', 'INTRODUCCION AL ENRUTAMIENTO...', 2009, 7),
+-- ('INFO 099-104', '004.6', 'ASPECTOS BASICOS DE NETWORKING GUIA DE PRACTICAS DE CCNA EXPLORATION', 'VIVIENDO EN UN MUNDO DE REDES...', 2008, 6),
+-- ('INFO 105-110', '004.6', 'TRABAJAR EN UNA PYME O UN ISP GUIA DE ESTUDIO DE CNA DISCOVERY', 'INTERNET Y SUS USOS...', 2008, 6),
+-- ('INFO 111-116', '004.6', 'NETWORKING PARA EL HOGAR Y PEQUEÑAS EMPRESAS GUIA DE ESTUDIO DE CCNA DISCOVERY', 'HARDWARE DE COMPUTADORAS PERSONALES...', 2008, 6),
+-- ('INFO 117-120', '004.6', 'DISEÑO Y SOPORTE DE REDES DE COMPUTADORAS GUIA DE ESTUDIO DE CCNA DISCOVERY', 'INTRODUCCION A LOS CONCEPTOS DE DISEÑO DE REDES...', 2009, 4),
+-- ('INFO 121-137', '005.1', 'ESTRUCTURAS DE DATOS EN JAVA CUARTA EDICION', 'ESTRUCTURA PRIMITIVA DEL LENGUAJE JAVA...', 2013, 17),
+-- ('INFO 138-149', '005.1', 'INGENIERIA DEL SOFTWARE UN ENFOQUE PRACTICO', 'EL PROCESO DEL SOFTWARE...', 2010, 12),
+-- ('INFO 150-174', '005.1', 'INGENIERIA DE SOFTWARE', 'INTRODUCCION A LA INGENIERIA DE SOFTWARE...', 2011, 25);
+-- 
+-- -- ============================================================
+-- -- 2. Insertar autores y relaciones (un autor por libro en este caso)
+-- -- ============================================================
+-- INSERT INTO autores (nombre) VALUES
+-- ('RAZO MUÑOZ CARLOS'),
+-- ('DOMINGUEZ SILVIA'),
+-- ('JOYANES AGUILAR LUIS'),
+-- ('ANFINSON DAVID'),
+-- ('GOMEZ LOPEZ JULIO'),
+-- ('BARNES DAVID'),
+-- ('ELMASRI RAMEZ'),
+-- ('ODOM WENDELL'),
+-- ('DYE MARK A.'),
+-- ('GRAZIANI RICK'),
+-- ('JOHNSON ALLAN'),
+-- ('RUFI ANTOON W'),
+-- ('REID ALLAN'),
+-- ('STEWART KENNETH D'),
+-- ('ALLEN WEISS MARRK'),
+-- ('PRESSMAN ROGER S.'),
+-- ('SOMMERVILLE IAN');
+-- 
+-- -- Vincula cada libro con su autor (según el orden de inserción)
+-- INSERT INTO libro_autor (libro_id, autor_id)
+-- SELECT l.id_libro, a.id
+-- FROM libros l
+-- JOIN (
+--     SELECT id_libro, 
+--            CASE codigo_interno
+--                WHEN 'INFO 001-006' THEN 'RAZO MUÑOZ CARLOS'
+--                WHEN 'INFO 007-012' THEN 'DOMINGUEZ SILVIA'
+--                WHEN 'INFO 013-031' THEN 'JOYANES AGUILAR LUIS'
+--                WHEN 'INFO 032-043' THEN 'ANFINSON DAVID'
+--                WHEN 'INFO 044-050' THEN 'GOMEZ LOPEZ JULIO'
+--                WHEN 'INFO 051-056' THEN 'BARNES DAVID'
+--                WHEN 'INFO 057-066' THEN 'ELMASRI RAMEZ'
+--                WHEN 'INFO 067-072' THEN 'ODOM WENDELL'
+--                WHEN 'INFO 073-078' THEN 'ODOM WENDELL'
+--                WHEN 'INFO 079-085' THEN 'DYE MARK A.'
+--                WHEN 'INFO 086-091' THEN 'GRAZIANI RICK'
+--                WHEN 'INFO 092-098' THEN 'JOHNSON ALLAN'
+--                WHEN 'INFO 099-104' THEN 'RUFI ANTOON W'
+--                WHEN 'INFO 105-110' THEN 'REID ALLAN'
+--                WHEN 'INFO 111-116' THEN 'REID ALLAN'
+--                WHEN 'INFO 117-120' THEN 'STEWART KENNETH D'
+--                WHEN 'INFO 121-137' THEN 'ALLEN WEISS MARRK'
+--                WHEN 'INFO 138-149' THEN 'PRESSMAN ROGER S.'
+--                WHEN 'INFO 150-174' THEN 'SOMMERVILLE IAN'
+--            END AS nombre_autor
+--     FROM libros
+-- ) AS t ON l.id_libro = t.id_libro
+-- JOIN autores a ON a.nombre = t.nombre_autor;
+
+-- ============================================================
+-- 3. Generar ejemplares (sin código de barras ni piso)
+-- ============================================================
+-- WITH RECURSIVE numeros AS (
+--     SELECT 1 AS n
+--     UNION ALL
+--     SELECT n + 1 FROM numeros WHERE n < 25
+-- )
+-- INSERT INTO ejemplares (id_libro, num_copia, estado, signatura, edificio, seccion, pasillo, estanteria, balda)
+-- SELECT 
+--     l.id_libro,
+--     num.n,
+--     'Disponible',
+--     -- Signatura usando el primer autor del libro
+--     CONCAT(
+--         l.clasificacion,
+--         ' ',
+--         UPPER(LEFT(SUBSTRING_INDEX(
+--             (SELECT a2.nombre FROM libro_autor la2 JOIN autores a2 ON la2.autor_id = a2.id WHERE la2.libro_id = l.id_libro ORDER BY la2.autor_id LIMIT 1),' ', 1), 3)),
+--         LEFT(REGEXP_REPLACE(l.titulo, '[^A-Za-z0-9]', ''), 1),
+--         l.anio
+--     ),
+--     'CIA 01',
+--     CASE 
+--         WHEN l.clasificacion LIKE '001%' THEN 'Colección Metodología'
+--         WHEN l.clasificacion LIKE '004%' OR l.clasificacion LIKE '005%' THEN 'Informática'
+--         ELSE 'Colección General'
+--     END,
+--     'A',
+--     CONCAT('EST-', 
+--         CASE 
+--             WHEN l.clasificacion LIKE '001%' THEN '01'
+--             WHEN l.clasificacion LIKE '004.6%' THEN '03'
+--             WHEN l.clasificacion LIKE '004%' THEN '02'
+--             WHEN l.clasificacion LIKE '005%' THEN '04'
+--             ELSE '99'
+--         END),
+--     CONCAT('BAL-', 
+--         CASE WHEN l.anio < 2010 THEN '1' ELSE '2' END)
+-- FROM libros l
+-- JOIN numeros num ON num.n <= l.total_ejemplares;
+
+-- ============================================================
+-- 4. Consulta de disponibilidad (sin código de barras)
+-- ============================================================
+-- SELECT e.id_ejemplar, e.num_copia, e.estado, e.signatura, e.estanteria, e.balda
+-- FROM ejemplares e
+-- JOIN libros l ON e.id_libro = l.id_libro
+-- WHERE l.codigo_interno = 'INFO 067-072' AND e.estado = 'Disponible'
+-- ORDER BY e.num_copia;
