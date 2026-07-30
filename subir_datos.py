@@ -19,7 +19,7 @@ def limpiar_autor(nombre: str) -> str:
         return ""
     return " ".join(nombre.strip().split()).upper()
 
-def generar_signatura(clasificacion: str, autor: str, titulo: str, anio: int) -> str:
+def generar_signatura(clasificacion: str, autor: str, titulo: str, anio: int | None) -> str:
     palabras = autor.split()
     if palabras:
         apellido = palabras[0][:3].upper()
@@ -33,7 +33,7 @@ def generar_signatura(clasificacion: str, autor: str, titulo: str, anio: int) ->
     anio_str = str(anio) if anio else ""
     return f"{clasificacion} {apellido} {primera_letra} {anio_str}".strip()
 
-def determinar_ubicacion(clasificacion: str, anio: int):
+def determinar_ubicacion(clasificacion: str, año: int | None):
     if clasificacion.startswith("001"):
         seccion = "Colección Metodología"
         estanteria = "EST-01"
@@ -49,7 +49,7 @@ def determinar_ubicacion(clasificacion: str, anio: int):
     else:
         seccion = "Colección General"
         estanteria = "EST-99"
-    balda = "BAL-1" if anio and anio < 2010 else "BAL-2"
+    balda = "BAL-1" if año and año < 2010 else "BAL-2"
     pasillo = "A"
     edificio = "CIA 01"
     return edificio, seccion, pasillo, estanteria, balda
@@ -81,7 +81,7 @@ def cargar_datos_excel(ruta_excel: str):
         return
     
     # Leer nuevamente usando esa fila como encabezado
-    df = pd.read_excel(ruta_excel, sheet_name="INFORMATICA", header=header_row)
+    df = pd.read_excel(ruta_excel, sheet_name="INFORMATICA", header=header_row) # type: ignore
     
     # Limpiar nombres de columnas: eliminar espacios y caracteres extraños
     df.columns = df.columns.str.strip().str.replace(r'\s+', ' ', regex=True)
@@ -131,7 +131,7 @@ def cargar_datos_excel(ruta_excel: str):
             autor_nombre = limpiar_autor(row["AUTOR"] if pd.notna(row["AUTOR"]) else "")
             titulo = str(row["TITULO"]).strip()
             contenido = str(row["CONTENIDO"]).strip() if pd.notna(row["CONTENIDO"]) else ""
-            anio = int(row["AÑO"]) if pd.notna(row["AÑO"]) else None
+            año = int(row["AÑO"]) if pd.notna(row["AÑO"]) else None
             total_ejemplares = int(row["EJ."]) if pd.notna(row["EJ."]) else 0
             
             if not autor_nombre:
@@ -152,7 +152,7 @@ def cargar_datos_excel(ruta_excel: str):
                 clasificacion=clasificacion,
                 titulo=titulo,
                 contenido=contenido,
-                anio=anio,
+                año=año,
                 total_ejemplares=total_ejemplares,
                 portada=None
             )
@@ -164,8 +164,8 @@ def cargar_datos_excel(ruta_excel: str):
             
             # Generar ejemplares
             if total_ejemplares > 0:
-                edificio, seccion, pasillo, estanteria, balda = determinar_ubicacion(clasificacion, anio)
-                signatura_base = generar_signatura(clasificacion, autor_nombre, titulo, anio)
+                edificio, seccion, pasillo, estanteria, balda = determinar_ubicacion(clasificacion, año)
+                signatura_base = generar_signatura(clasificacion, autor_nombre, titulo, año)
                 for copia_num in range(1, total_ejemplares + 1):
                     signatura = f"{signatura_base}-{copia_num:02d}"
                     ejemplar = Ejemplar(

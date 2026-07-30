@@ -1,13 +1,16 @@
 from fastapi import APIRouter, HTTPException
 from schemas import schemas
-from services.agente import ask_question
+from services.agente import pregunta_ask
 
 router = APIRouter(prefix="/ask", tags=["ask"])
 
-@router.post("/", response_model=schemas.AskResponse)
-def ask(request: schemas.AskRequest):
+@router.post("/", response_model=schemas.preguntaResponse)
+def ask(request: schemas.preguntaRequest):
     try:
-        result = ask_question(request.question)
-        return schemas.AskResponse(answer=result["answer"], books=result["books"])
+        result = pregunta_ask(request.question)
+        return schemas.preguntaResponse(
+            respuesta=result["answer"],  # ← Usa "answer"
+            libros=result["books"]         # ← Usa "books"
+        )
     except Exception as e:
         raise HTTPException(500, f"Error procesando la pregunta: {str(e)}")

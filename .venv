@@ -1,0 +1,25 @@
+# ============================================
+# CONEXIÓN A BASE DE DATOS
+# ============================================
+# Formato: mysql+pymysql://usuario:contraseña@host:puerto/nombre_bd
+DATABASE_URL=mysql+pymysql://root@localhost:3306/biblioteca_uae
+
+# ============================================
+# CONFIGURACIÓN DEL MODELO DE IA (EMBEDDINGS)
+# ============================================
+MODEL_NAME=all-MiniLM-L6-v2
+EMBEDDING_DIM=384
+
+# ============================================
+# RUTA DONDE SE GUARDARÁ EL ÍNDICE FAISS
+# ============================================
+FAISS_INDEX_PATH=./faiss_index.bin
+
+# ============================================
+# CONFIGURACIÓN DEL POOL DE CONEXIONES (OPCIONAL)
+# ============================================
+DB_POOL_SIZE=10
+DB_MAX_OVERFLOW=20
+DB_POOL_TIMEOUT=30
+DB_POOL_RECYCLE=1800
+DB_POOL_PRE_PING=true

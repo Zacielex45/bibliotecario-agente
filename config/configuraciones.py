@@ -16,9 +16,9 @@ class Settings(BaseSettings):
 
     # Configuración de Pydantic v2
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=".venv",
         env_file_encoding="utf-8",
         extra="ignore"
     )
 
-settings = Settings()
+settings = Settings() # type: ignore

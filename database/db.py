@@ -18,6 +18,13 @@ engine = create_engine(
     echo_pool=False,     # Ponlo en True solo para depuración (logs de pool)
 )
 
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine,
+    expire_on_commit=False  # ← ESTO ES CLAVE
+)
+
 # (Opcional) Escuchar eventos de desconexión para logs
 @event.listens_for(engine, "checkout")
 def receive_checkout(dbapi_conn, connection_record, connection_proxy):
